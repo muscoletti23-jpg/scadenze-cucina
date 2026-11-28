@@ -52,4 +52,628 @@
     .summary-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 20px; }
     .stat-card {
       background: var(--surface); padding: 12px 6px; border-radius: 12px;
-      text-align: center; border-bottom: 4px solid
+      text-align: center; border-bottom: 4px solid var(--border); cursor: pointer;
+    }
+    .stat-card.red { border-color: var(--red-border); background: var(--red-bg); color: var(--red-text); }
+    .stat-card.orange { border-color: var(--orange-border); background: var(--orange-bg); color: var(--orange-text); }
+    .stat-card.yellow { border-color: var(--yellow-border); background: var(--yellow-bg); color: var(--yellow-text); }
+    .stat-card.green { border-color: var(--green-border); background: var(--green-bg); color: var(--green-text); }
+    .stat-num { font-size: 1.5rem; font-weight: 800; display: block; }
+    .stat-label { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; margin-top: 4px; display: block; }
+
+    .voice-hero {
+      background: linear-gradient(135deg, #2563eb, #1e40af);
+      color: white; border: none; width: 100%; padding: 24px 20px;
+      border-radius: 18px; display: flex; flex-direction: column; align-items: center;
+      gap: 10px; cursor: pointer; box-shadow: 0 10px 25px -5px rgba(37, 99, 235, 0.4);
+      margin-bottom: 14px;
+    }
+    .voice-hero.recording {
+      background: linear-gradient(135deg, #dc2626, #991b1b);
+      animation: pulse 1.5s infinite;
+    }
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.7); }
+      70% { box-shadow: 0 0 0 16px rgba(220, 38, 38, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0); }
+    }
+    .mic-circle {
+      width: 56px; height: 56px; background: rgba(255,255,255,0.2);
+      border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 28px;
+    }
+    .voice-title { font-size: 1.15rem; font-weight: 800; }
+    .voice-sub { font-size: 0.82rem; opacity: 0.9; max-width: 340px; text-align: center; }
+
+    .quick-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 20px; }
+    .btn-secondary {
+      background: var(--surface); border: 1px solid var(--border); color: var(--text);
+      padding: 14px 12px; border-radius: 12px; font-weight: 600; font-size: 0.9rem;
+      display: flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer;
+    }
+
+    .confirm-box {
+      background: var(--surface); border: 2px solid var(--accent); border-radius: 16px;
+      padding: 16px; margin-bottom: 20px; display: none;
+    }
+    .confirm-box.active { display: block; }
+    .transcript-preview {
+      background: #f8fafc; padding: 10px 12px; border-radius: 8px;
+      font-size: 0.85rem; color: var(--muted); font-style: italic;
+      margin-bottom: 14px; border-left: 3px solid var(--accent);
+    }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    @media (max-width: 520px) { .form-grid { grid-template-columns: 1fr; } }
+    .field { display: flex; flex-direction: column; gap: 4px; }
+    .field label { font-size: 0.78rem; font-weight: 700; color: var(--muted); text-transform: uppercase; }
+    .field input { padding: 11px 12px; border: 1px solid var(--border); border-radius: 10px; font-size: 1rem; }
+    .confirm-actions { display: flex; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
+    .btn-save { flex: 2; background: #16a34a; color: white; border: none; padding: 14px; border-radius: 10px; font-weight: 700; cursor: pointer; }
+    .btn-save-next { flex: 2; background: var(--accent); color: white; border: none; padding: 14px; border-radius: 10px; font-weight: 700; cursor: pointer; }
+    .btn-cancel { flex: 1; background: #e2e8f0; color: var(--text); border: none; padding: 14px; border-radius: 10px; font-weight: 600; cursor: pointer; }
+
+    .controls-panel { background: var(--surface); padding: 14px; border-radius: 14px; margin-bottom: 16px; border: 1px solid var(--border); }
+    .search-row input { width: 100%; padding: 10px 14px; border: 1px solid var(--border); border-radius: 10px; font-size: 0.95rem; margin-bottom: 10px; }
+    .filter-row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+    @media (max-width: 520px) { .filter-row { grid-template-columns: 1fr 1fr; } }
+    select { padding: 9px 10px; border: 1px solid var(--border); border-radius: 10px; background: white; font-size: 0.85rem; }
+    .toggle-expiring { display: flex; align-items: center; gap: 8px; margin-top: 10px; font-size: 0.88rem; font-weight: 600; cursor: pointer; }
+
+    .list-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    .product-card {
+      background: var(--surface); border-radius: 14px; padding: 14px 16px; margin-bottom: 10px;
+      border-left: 6px solid var(--border); display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    }
+    .product-card.status-red { border-left-color: var(--red-border); background: #fffafa; }
+    .product-card.status-orange { border-left-color: var(--orange-border); }
+    .product-card.status-yellow { border-left-color: var(--yellow-border); }
+    .product-card.status-green { border-left-color: var(--green-border); }
+    .prod-title { font-size: 1.05rem; font-weight: 700; margin-bottom: 4px; }
+    .prod-meta { font-size: 0.84rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: 8px; }
+    .badge { display: inline-block; padding: 3px 8px; border-radius: 6px; font-size: 0.78rem; font-weight: 700; margin-top: 6px; }
+    .badge.red { background: var(--red-bg); color: var(--red-text); }
+    .badge.orange { background: var(--orange-bg); color: var(--orange-text); }
+    .badge.yellow { background: var(--yellow-bg); color: var(--yellow-text); }
+    .badge.green { background: var(--green-bg); color: var(--green-text); }
+    .prod-actions { display: flex; flex-direction: column; gap: 6px; }
+    .btn-small { border: none; padding: 7px 10px; border-radius: 8px; font-size: 0.8rem; font-weight: 600; cursor: pointer; }
+    .btn-used { background: #dcfce7; color: #166534; }
+    .btn-edit { background: #e2e8f0; color: #1e293b; }
+    .btn-del { background: #fee2e2; color: #991b1b; }
+
+    .app-footer {
+      text-align: center; padding: 24px 16px 10px; font-size: 0.82rem;
+      color: var(--muted); font-weight: 600;
+    }
+
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(15,23,42,0.6); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 100; }
+    .modal-backdrop.open { display: flex; }
+    .modal { background: white; width: 100%; max-width: 460px; border-radius: 16px; padding: 20px; }
+    .modal h3 { margin-bottom: 14px; }
+
+    .loader { position: fixed; inset: 0; background: rgba(255,255,255,0.85); display: flex; align-items: center; justify-content: center; font-weight: 700; z-index: 200; }
+    .hidden { display: none !important; }
+    .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: #0f172a; color: white; padding: 12px 20px; border-radius: 30px; font-size: 0.9rem; font-weight: 600; z-index: 300; opacity: 0; transition: opacity 0.3s; pointer-events: none; }
+    .toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+
+<div id="loader" class="loader hidden">Sincronizzazione Google Drive...</div>
+<div id="toast" class="toast"></div>
+
+<header>
+  <div class="header-brand">
+    <h1>Scadenze Cucina & Bar</h1>
+    <span class="team-credit">Sviluppato dal team Alessio Carnassale e Riccardo Santi</span>
+  </div>
+  <div class="header-actions">
+    <a id="btnOpenSheet" href="#" target="_blank" class="btn-icon">Foglio</a>
+    <a id="btnDownloadXlsx" href="#" target="_blank" class="btn-icon">.XLSX</a>
+    <button onclick="openSetup()" class="btn-icon">⚙️</button>
+  </div>
+</header>
+
+<div class="container">
+  <div id="setupBox" class="setup-box hidden">
+    <h2>Collega il tuo Google Drive</h2>
+    <p>Incolla l'URL breve di Google Apps Script (deve iniziare con <strong>https://script.google.com/macros/s/</strong> e finire con <strong>/exec</strong>).</p>
+    <input type="url" id="scriptUrlInput" placeholder="https://script.google.com/macros/s/.../exec">
+    <button class="btn-save" style="width:100%;" onclick="saveScriptUrl()">Salva e Connetti</button>
+  </div>
+
+  <div class="summary-grid">
+    <div class="stat-card red" onclick="filterByStatus('red')">
+      <span class="stat-num" id="countRed">0</span>
+      <span class="stat-label">Scaduti</span>
+    </div>
+    <div class="stat-card orange" onclick="filterByStatus('orange')">
+      <span class="stat-num" id="countOrange">0</span>
+      <span class="stat-label">Entro 3 gg</span>
+    </div>
+    <div class="stat-card yellow" onclick="filterByStatus('yellow')">
+      <span class="stat-num" id="countYellow">0</span>
+      <span class="stat-label">Entro 7 gg</span>
+    </div>
+    <div class="stat-card green" onclick="filterByStatus('all')">
+      <span class="stat-num" id="countGreen">0</span>
+      <span class="stat-label">Oltre 7 gg</span>
+    </div>
+  </div>
+
+  <button id="btnVoice" class="voice-hero" onclick="toggleVoice()">
+    <div class="mic-circle">🎙️</div>
+    <div class="voice-title" id="voiceBtnTitle">REGISTRA UNA SCADENZA</div>
+    <div class="voice-sub" id="voiceBtnSub">Premi e pronuncia: "Yogurt banana, fornitore Granarolo, scadenza 2 dicembre 2026, cella formaggi"</div>
+  </button>
+
+  <div class="quick-actions">
+    <button class="btn-secondary" onclick="openManualModal()">➕ Inserisci manualmente</button>
+    <button class="btn-secondary" onclick="resetFilters()">📋 Tutti (<span id="totalCount">0</span>)</button>
+  </div>
+
+  <div id="confirmBox" class="confirm-box">
+    <div class="transcript-preview" id="rawTranscript">Trascrizione vocale...</div>
+    <div class="form-grid">
+      <div class="field"><label>Prodotto</label><input type="text" id="vProdotto"></div>
+      <div class="field"><label>Fornitore</label><input type="text" id="vFornitore"></div>
+      <div class="field"><label>Data di scadenza (GG/MM/AAAA)</label><input type="text" id="vScadenza"></div>
+      <div class="field"><label>Location</label><input type="text" id="vLocation"></div>
+    </div>
+    <div class="confirm-actions">
+      <button class="btn-save" onclick="confirmVoiceSave(false)">Conferma e Salva</button>
+      <button class="btn-save-next" onclick="confirmVoiceSave(true)">Salva e Detta Altro 🎙️</button>
+      <button class="btn-cancel" onclick="closeConfirmBox()">Annulla</button>
+    </div>
+  </div>
+
+  <div class="controls-panel">
+    <div class="search-row">
+      <input type="text" id="searchInput" placeholder="Cerca prodotto per nome..." oninput="renderList()">
+    </div>
+    <div class="filter-row">
+      <select id="filterSupplier" onchange="renderList()"><option value="">Tutti i fornitori</option></select>
+      <select id="filterLocation" onchange="renderList()"><option value="">Tutte le location</option></select>
+      <select id="sortBy" onchange="renderList()">
+        <option value="scadenza">Ordina: Scadenza</option>
+        <option value="prodotto">Ordina: Prodotto</option>
+        <option value="fornitore">Ordina: Fornitore</option>
+        <option value="location">Ordina: Location</option>
+      </select>
+    </div>
+    <label class="toggle-expiring">
+      <input type="checkbox" id="onlyExpiring" onchange="renderList()">
+      Mostra solo prodotti scaduti o in scadenza entro 7 giorni
+    </label>
+  </div>
+
+  <div class="list-header">
+    <h2>Prodotti Registrati</h2>
+    <span id="filteredLabel" style="font-size:0.82rem; color:var(--muted);"></span>
+  </div>
+  <div id="productList"></div>
+
+  <footer class="app-footer">
+    Sviluppato dal team Alessio Carnassale e Riccardo Santi
+  </footer>
+</div>
+
+<div id="editModal" class="modal-backdrop">
+  <div class="modal">
+    <h3 id="modalTitle">Nuovo Prodotto</h3>
+    <input type="hidden" id="editRowIndex">
+    <div class="form-grid" style="grid-template-columns: 1fr;">
+      <div class="field"><label>Prodotto</label><input type="text" id="mProdotto"></div>
+      <div class="field"><label>Fornitore</label><input type="text" id="mFornitore"></div>
+      <div class="field"><label>Data di scadenza (GG/MM/AAAA)</label><input type="text" id="mScadenza" placeholder="GG/MM/AAAA"></div>
+      <div class="field"><label>Location</label><input type="text" id="mLocation"></div>
+    </div>
+    <div class="confirm-actions">
+      <button class="btn-save" onclick="saveModal()">Salva nel Foglio</button>
+      <button class="btn-cancel" onclick="closeModal()">Annulla</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  let API_URL = localStorage.getItem('gas_scadenze_url') || '';
+  let allItems = [];
+  let statusFilter = 'all';
+  let recognition = null;
+  let isRecording = false;
+
+  const MONTHS_IT = {
+    'gennaio': '01', 'febbraio': '02', 'marzo': '03', 'aprile': '04',
+    'maggio': '05', 'giugno': '06', 'luglio': '07', 'agosto': '08',
+    'settembre': '09', 'ottobre': '10', 'novembre': '11', 'dicembre': '12'
+  };
+
+  window.onload = function() {
+    initSpeech();
+    if (!API_URL || !API_URL.startsWith('https://script.google.com/macros/s/')) {
+      document.getElementById('setupBox').classList.remove('hidden');
+    } else {
+      document.getElementById('scriptUrlInput').value = API_URL;
+      loadData();
+    }
+  };
+
+  function openSetup() {
+    document.getElementById('setupBox').classList.toggle('hidden');
+  }
+
+  function saveScriptUrl() {
+    const val = document.getElementById('scriptUrlInput').value.trim();
+    if (!val.startsWith('https://script.google.com/macros/s/') || !val.endsWith('/exec')) {
+      return alert('ATTENZIONE: l\'URL deve iniziare con https://script.google.com/macros/s/ e finire con /exec (non usare googleusercontent.com).');
+    }
+    API_URL = val;
+    localStorage.setItem('gas_scadenze_url', API_URL);
+    document.getElementById('setupBox').classList.add('hidden');
+    loadData();
+  }
+
+  async function loadData() {
+    showLoader(true);
+    try {
+      const res = await fetch(`${API_URL}?action=list`, { redirect: 'follow' });
+      const data = await res.json();
+      document.getElementById('btnOpenSheet').href = data.sheetUrl;
+      document.getElementById('btnDownloadXlsx').href = data.xlsxUrl;
+      allItems = data.items || [];
+      updateFiltersDropdown();
+      renderList();
+    } catch (err) {
+      alert('Errore connessione: verifica nelle impostazioni ⚙️ di aver incollato l\'URL breve che inizia con https://script.google.com/macros/s/ e finisce con /exec.');
+      document.getElementById('setupBox').classList.remove('hidden');
+    }
+    showLoader(false);
+  }
+
+  async function sendAction(payload, successMsg, callback) {
+    showLoader(true);
+    try {
+      const params = new URLSearchParams();
+      params.append('action', payload.action);
+      if (payload.rowIndex) params.append('rowIndex', payload.rowIndex);
+      if (payload.item) {
+        if (payload.item.rowIndex) params.append('rowIndex', payload.item.rowIndex);
+        params.append('prodotto', payload.item.prodotto || '');
+        params.append('fornitore', payload.item.fornitore || '');
+        params.append('scadenza', payload.item.scadenza || '');
+        params.append('location', payload.item.location || '');
+      }
+
+      const res = await fetch(`${API_URL}?${params.toString()}`, { redirect: 'follow' });
+      const data = await res.json();
+      allItems = data.items || [];
+      updateFiltersDropdown();
+      renderList();
+      showToast(successMsg);
+      if (callback) callback();
+    } catch (err) {
+      alert('Errore salvataggio: ' + err.message);
+    }
+    showLoader(false);
+  }
+
+  function initSpeech() {
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SpeechRecognition) {
+      document.getElementById('voiceBtnSub').innerText = 'Usa Google Chrome per la dettatura vocale.';
+      return;
+    }
+    recognition = new SpeechRecognition();
+    recognition.lang = 'it-IT';
+    recognition.interimResults = false;
+    recognition.maxAlternatives = 1;
+
+    recognition.onstart = function() {
+      isRecording = true;
+      document.getElementById('btnVoice').classList.add('recording');
+      document.getElementById('voiceBtnTitle').innerText = 'ASCOLTO IN CORSO... PARLA ORA';
+      document.getElementById('voiceBtnSub').innerText = 'Tocca di nuovo per fermare';
+    };
+
+    recognition.onresult = function(event) {
+      const transcript = event.results[0][0].transcript;
+      processVoiceTranscript(transcript);
+    };
+
+    recognition.onerror = function(event) {
+      stopRecordingUI();
+      if (event.error === 'not-allowed') {
+        alert('Microfono bloccato: tocca l\'icona a sinistra della barra degli indirizzi in Chrome -> Autorizzazioni -> Consenti Microfono.');
+      } else if (event.error !== 'no-speech') {
+        showToast('Errore microfono: ' + event.error);
+      }
+    };
+
+    recognition.onend = function() {
+      stopRecordingUI();
+    };
+  }
+
+  function toggleVoice() {
+    if (!recognition) return alert('Browser non compatibile con la dettatura vocale.');
+    if (isRecording) {
+      recognition.stop();
+    } else {
+      try {
+        recognition.start();
+      } catch (e) {
+        recognition.stop();
+      }
+    }
+  }
+
+  function stopRecordingUI() {
+    isRecording = false;
+    document.getElementById('btnVoice').classList.remove('recording');
+    document.getElementById('voiceBtnTitle').innerText = 'REGISTRA UNA SCADENZA';
+    document.getElementById('voiceBtnSub').innerText = 'Premi e pronuncia: "Yogurt banana, fornitore Granarolo, scadenza 2 dicembre 2026, cella formaggi"';
+  }
+
+  function processVoiceTranscript(text) {
+    document.getElementById('rawTranscript').innerText = 'Hai detto: "' + text + '"';
+    const parsed = parseItalianSpeech(text);
+    document.getElementById('vProdotto').value = capitalize(parsed.prodotto);
+    document.getElementById('vFornitore').value = capitalize(parsed.fornitore);
+    document.getElementById('vScadenza').value = parsed.scadenza;
+    document.getElementById('vLocation').value = capitalize(parsed.location);
+
+    const box = document.getElementById('confirmBox');
+    box.classList.add('active');
+    box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
+  function parseItalianSpeech(text) {
+    let working = text.trim().replace(/\bprimo\b/gi, '1');
+    let prodotto = '', fornitore = '', scadenza = '', location = '';
+
+    const monthNames = Object.keys(MONTHS_IT).join('|');
+    const regexTextDate = new RegExp(`(?:scadenza\\s*|scade\\s*(?:il\\s*)?)?(\\d{1,2})\\s+(${monthNames})(?:\\s+(\\d{2,4}))?`, 'i');
+    const regexNumDate = /(?:scadenza\s*|scade\s*(?:il\s*)?)?(\d{1,2})[\/\-\.\s](\d{1,2})[\/\-\.\s](\d{2,4})/i;
+
+    let dateMatch = working.match(regexTextDate);
+    if (dateMatch) {
+      const day = dateMatch[1].padStart(2, '0');
+      const month = MONTHS_IT[dateMatch[2].toLowerCase()];
+      let year = dateMatch[3] || new Date().getFullYear().toString();
+      if (year.length === 2) year = '20' + year;
+      scadenza = `${day}/${month}/${year}`;
+      working = working.replace(dateMatch[0], ' | ');
+    } else {
+      let numMatch = working.match(regexNumDate);
+      if (numMatch) {
+        const day = numMatch[1].padStart(2, '0');
+        const month = numMatch[2].padStart(2, '0');
+        let year = numMatch[3];
+        if (year.length === 2) year = '20' + year;
+        scadenza = `${day}/${month}/${year}`;
+        working = working.replace(numMatch[0], ' | ');
+      }
+    }
+
+    const fornMatch = working.match(/(?:fornitore|ditta|marca)\s+([^,|]+)/i);
+    if (fornMatch) {
+      fornitore = fornMatch[1].trim();
+      working = working.replace(fornMatch[0], ' | ');
+    }
+
+    const locMatch = working.match(/(?:location|posizione|reparto|in|nel|nella)\s+([^,|]+)/i);
+    const locKeywords = /\b(cella\s+[a-zà-ù\s]+|frigo\s+[a-zà-ù\s]+|freezer\s+[a-zà-ù\s]+|dispensa\s*[a-zà-ù\s]*|magazzino\s*[a-zà-ù\s]*|banco\s+[a-zà-ù\s]+|bar)\b/i;
+
+    if (locMatch) {
+      location = locMatch[1].trim();
+      working = working.replace(locMatch[0], ' | ');
+    } else {
+      const kwMatch = working.match(locKeywords);
+      if (kwMatch) {
+        location = kwMatch[1].trim();
+        working = working.replace(kwMatch[0], ' | ');
+      }
+    }
+
+    const parts = working.split(/[,|]+/).map(s => s.replace(/^(scadenza|scade|il)\s+/i, '').trim()).filter(Boolean);
+    if (parts.length > 0) {
+      prodotto = parts[0];
+      if (!fornitore && parts.length > 2) fornitore = parts[1];
+      if (!location && parts.length > 1) location = parts[parts.length - 1];
+    }
+
+    return { prodotto, fornitore, scadenza, location };
+  }
+
+  function capitalize(str) {
+    return str ? str.charAt(0).toUpperCase() + str.slice(1) : '';
+  }
+
+  function closeConfirmBox() {
+    document.getElementById('confirmBox').classList.remove('active');
+  }
+
+  function confirmVoiceSave(continueDictating) {
+    const item = {
+      prodotto: document.getElementById('vProdotto').value,
+      fornitore: document.getElementById('vFornitore').value,
+      scadenza: document.getElementById('vScadenza').value,
+      location: document.getElementById('vLocation').value
+    };
+    if (!item.prodotto || !item.scadenza) return alert('Prodotto e Scadenza sono obbligatori.');
+
+    closeConfirmBox();
+    sendAction({ action: 'add', item }, 'Salvato su Google Drive!', () => {
+      if (continueDictating && recognition) {
+        setTimeout(() => recognition.start(), 400);
+      }
+    });
+  }
+
+  function parseDateIT(dateStr) {
+    if (!dateStr) return null;
+    const parts = dateStr.split('/');
+    if (parts.length !== 3) return null;
+    return new Date(parseInt(parts[2], 10), parseInt(parts[1], 10) - 1, parseInt(parts[0], 10));
+  }
+
+  function getExpiryStatus(dateStr) {
+    const expDate = parseDateIT(dateStr);
+    if (!expDate || isNaN(expDate.getTime())) return { code: 'green', label: 'Data non valida', diffDays: 999 };
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    const diffDays = Math.ceil((expDate.getTime() - today.getTime()) / (1000 * 60 * 60 * 24));
+
+    if (diffDays < 0) return { code: 'red', label: `SCADUTO da ${Math.abs(diffDays)} gg`, diffDays };
+    if (diffDays === 0) return { code: 'orange', label: 'SCADE OGGI', diffDays };
+    if (diffDays <= 3) return { code: 'orange', label: `Scade tra ${diffDays} gg`, diffDays };
+    if (diffDays <= 7) return { code: 'yellow', label: `Scade tra ${diffDays} gg`, diffDays };
+    return { code: 'green', label: `Tra ${diffDays} gg`, diffDays };
+  }
+
+  function updateFiltersDropdown() {
+    const suppliers = [...new Set(allItems.map(i => i.fornitore).filter(Boolean))].sort();
+    const locations = [...new Set(allItems.map(i => i.location).filter(Boolean))].sort();
+
+    const supSel = document.getElementById('filterSupplier');
+    const curSup = supSel.value;
+    supSel.innerHTML = '<option value="">Tutti i fornitori</option>' + suppliers.map(s => `<option value="${s}">${s}</option>`).join('');
+    supSel.value = curSup;
+
+    const locSel = document.getElementById('filterLocation');
+    const curLoc = locSel.value;
+    locSel.innerHTML = '<option value="">Tutte le location</option>' + locations.map(l => `<option value="${l}">${l}</option>`).join('');
+    locSel.value = curLoc;
+  }
+
+  function filterByStatus(code) {
+    statusFilter = code;
+    document.getElementById('onlyExpiring').checked = false;
+    renderList();
+  }
+
+  function resetFilters() {
+    statusFilter = 'all';
+    document.getElementById('searchInput').value = '';
+    document.getElementById('filterSupplier').value = '';
+    document.getElementById('filterLocation').value = '';
+    document.getElementById('onlyExpiring').checked = false;
+    renderList();
+  }
+
+  function renderList() {
+    let counts = { red: 0, orange: 0, yellow: 0, green: 0 };
+    const enriched = allItems.map(item => {
+      const st = getExpiryStatus(item.scadenza);
+      counts[st.code]++;
+      return { ...item, status: st };
+    });
+
+    document.getElementById('countRed').innerText = counts.red;
+    document.getElementById('countOrange').innerText = counts.orange;
+    document.getElementById('countYellow').innerText = counts.yellow;
+    document.getElementById('countGreen').innerText = counts.green;
+    document.getElementById('totalCount').innerText = allItems.length;
+
+    const search = document.getElementById('searchInput').value.toLowerCase();
+    const sup = document.getElementById('filterSupplier').value;
+    const loc = document.getElementById('filterLocation').value;
+    const onlyExp = document.getElementById('onlyExpiring').checked;
+    const sortBy = document.getElementById('sortBy').value;
+
+    let filtered = enriched.filter(item => {
+      if (search && !item.prodotto.toLowerCase().includes(search)) return false;
+      if (sup && item.fornitore !== sup) return false;
+      if (loc && item.location !== loc) return false;
+      if (onlyExp && item.status.code === 'green') return false;
+      if (statusFilter !== 'all' && item.status.code !== statusFilter) return false;
+      return true;
+    });
+
+    filtered.sort((a, b) => sortBy === 'scadenza' ? a.status.diffDays - b.status.diffDays : (a[sortBy] || '').localeCompare(b[sortBy] || ''));
+    document.getElementById('filteredLabel').innerText = `${filtered.length} mostrati`;
+
+    const container = document.getElementById('productList');
+    if (filtered.length === 0) {
+      container.innerHTML = '<div style="text-align:center; padding:30px; color:var(--muted);">Nessun prodotto trovato.</div>';
+      return;
+    }
+
+    container.innerHTML = filtered.map(item => `
+      <div class="product-card status-${item.status.code}">
+        <div>
+          <div class="prod-title">${escapeHtml(item.prodotto)}</div>
+          <div class="prod-meta">
+            <span>🏢 ${escapeHtml(item.fornitore || 'N/D')}</span>
+            <span>📍 ${escapeHtml(item.location || 'N/D')}</span>
+          </div>
+          <span class="badge ${item.status.code}">📅 ${escapeHtml(item.scadenza)} • ${item.status.label}</span>
+        </div>
+        <div class="prod-actions">
+          <button class="btn-small btn-used" onclick="handleUsed(${item.rowIndex})">✔ Utilizzato</button>
+          <button class="btn-small btn-edit" onclick='openEditModal(${JSON.stringify(item)})'>✎ Modifica</button>
+          <button class="btn-small btn-del" onclick="handleDelete(${item.rowIndex})">🗑 Elimina</button>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function escapeHtml(str) {
+    return String(str).replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+  }
+
+  function openManualModal() {
+    document.getElementById('modalTitle').innerText = 'Nuovo Prodotto';
+    document.getElementById('editRowIndex').value = '';
+    document.getElementById('mProdotto').value = '';
+    document.getElementById('mFornitore').value = '';
+    document.getElementById('mScadenza').value = '';
+    document.getElementById('mLocation').value = '';
+    document.getElementById('editModal').classList.add('open');
+  }
+
+  function openEditModal(item) {
+    document.getElementById('modalTitle').innerText = 'Modifica Prodotto';
+    document.getElementById('editRowIndex').value = item.rowIndex;
+    document.getElementById('mProdotto').value = item.prodotto;
+    document.getElementById('mFornitore').value = item.fornitore;
+    document.getElementById('mScadenza').value = item.scadenza;
+    document.getElementById('mLocation').value = item.location;
+    document.getElementById('editModal').classList.add('open');
+  }
+
+  function closeModal() { document.getElementById('editModal').classList.remove('open'); }
+
+  function saveModal() {
+    const rowIndex = document.getElementById('editRowIndex').value;
+    const item = {
+      rowIndex: rowIndex ? parseInt(rowIndex, 10) : null,
+      prodotto: document.getElementById('mProdotto').value,
+      fornitore: document.getElementById('mFornitore').value,
+      scadenza: document.getElementById('mScadenza').value,
+      location: document.getElementById('mLocation').value
+    };
+    if (!item.prodotto || !item.scadenza) return alert('Prodotto e Scadenza sono obbligatori.');
+    closeModal();
+    sendAction({ action: rowIndex ? 'update' : 'add', item }, rowIndex ? 'Modifica salvata!' : 'Prodotto aggiunto!');
+  }
+
+  function handleUsed(rowIndex) {
+    if (!confirm('Segnare come utilizzato e spostare nello storico?')) return;
+    sendAction({ action: 'used', rowIndex }, 'Spostato nello storico');
+  }
+
+  function handleDelete(rowIndex) {
+    if (!confirm('Eliminare definitivamente?')) return;
+    sendAction({ action: 'delete', rowIndex }, 'Eliminato');
+  }
+
+  function showLoader(show) { document.getElementById('loader').classList.toggle('hidden', !show); }
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.innerText = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2800);
+  }
+</script>
+</body>
+</html>
